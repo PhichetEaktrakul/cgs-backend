@@ -2,25 +2,25 @@ FROM eclipse-temurin:21-jdk-alpine AS builder
 
 WORKDIR /app
 
-COPY csg_backend/gradlew .
+COPY gradlew .
 
-COPY csg_backend/gradlew.bat .
+COPY gradlew.bat .
 
-COPY csg_backend/gradle ./gradle
+COPY gradle ./gradle
 
-COPY csg_backend/build.gradle.kts .
+COPY build.gradle.kts .
 
-COPY csg_backend/settings.gradle.kts .
+COPY settings.gradle.kts .
 
-COPY csg_backend/src ./src
+COPY src ./src
 
 RUN apk add --no-cache bash
 
 RUN chmod +x gradlew
 
-RUN ./gradlew build -x test
+RUN ./gradlew bootJar
 
-FROM eclipse-temurin:21-jdk-alpine
+FROM eclipse-temurin:21-jre-alpine
 
 WORKDIR /app
 
